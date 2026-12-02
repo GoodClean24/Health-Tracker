@@ -327,7 +327,8 @@ input, textarea { font-family: inherit; }
     <div id="exerciseList"></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
       <button class="btn-ghost" onclick="addExercise('walk')" style="font-size:11px;padding:7px 10px;">+ Walk</button>
-      <button class="btn-ghost" onclick="addExercise('bike')" style="font-size:11px;padding:7px 10px;">+ Bike</button>
+            <button class="btn-ghost" onclick="addExercise('bike')" style="font-size:11px;padding:7px 10px;">+ Bike</button>
+      <button class="btn-ghost" onclick="addExercise('mtb')" style="font-size:11px;padding:7px 10px;">+ Mtn Bike</button>
       <button class="btn-ghost" onclick="addExercise('weights')" style="font-size:11px;padding:7px 10px;">+ Weights</button>
       <button class="btn-ghost" onclick="addExercise('yard')" style="font-size:11px;padding:7px 10px;">+ Yard Work</button>
       <button class="btn-ghost" onclick="addExercise('carwash')" style="font-size:11px;padding:7px 10px;">+ Car Wash</button>
@@ -710,7 +711,7 @@ input, textarea { font-family: inherit; }
 
 <script>
 const GOALS={calories:1600,protein:110,sugar:40,carbs:150,fat:55,water:100,deficit:500,satfat:13,fiber:25,burn:450};
-const CORRECTION={walk:0.75,bike:0.60,weights:0.75,yard:0.75,carwash:0.75,cardio:0.80};
+const CORRECTION={walk:0.75,bike:0.60,mtb:0.70,weights:0.75,yard:0.75,carwash:0.75,cardio:0.80};
 const TDEE=1950;
 const BURN={walk:5,bike:4,weights:3.3,yard:5,carwash:4,
   jumping_jacks:9,high_knees:9,jump_rope:10,burpees:10,mountain_climbers:9,
@@ -1273,15 +1274,15 @@ const tdColor=td>=500&&td<=900?'#6ee7b7':td>=0?'#fbbf24':'#f87171';
 }
 
 function renderExercises(){
-  const names={walk:'Walk',bike:'Bike Ride',weights:'Weight Training',yard:'Yard Work',carwash:'Car Wash',
+    const names={walk:'Walk',bike:'Bike Ride',mtb:'Mountain Bike',weights:'Weight Training',yard:'Yard Work',carwash:'Car Wash',
     jumping_jacks:'Jumping Jacks',high_knees:'High Knees',jump_rope:'Jump Rope',burpees:'Modified Burpees',
     mountain_climbers:'Mountain Climbers',squat_reach:'Squat to Standing Reach',side_steps:'Side Step Touches',
     bicycle_crunches:'Standing Bicycle Crunches',arm_circles:'Arm Circles',wall_pushups:'Wall Push-Ups',
     pushups:'Push-Ups',plank:'Plank',calf_raises:'Calf Raises',lateral_lunges:'Lateral Lunges',march:'March in Place'};
-  const watchTypes=['walk','bike','weights','yard','carwash'];
+  const watchTypes=['walk','bike','mtb','weights','yard','carwash'];
   document.getElementById('exerciseList').innerHTML=S.exercises.map((ex,i)=>{
     const isWatch=watchTypes.includes(ex.type);
-    const needsMiles=ex.type==='walk'||ex.type==='bike';
+        const needsMiles=ex.type==='walk'||ex.type==='bike'||ex.type==='mtb';
     const milesField=needsMiles?`<div style="flex:1;"><label style="font-size:10px;color:#94a3b8;display:block;margin-bottom:3px;">Miles</label><input class="inp" type="number" value="${ex.miles||''}" placeholder="0" style="font-size:13px;" onchange="updateExercise(${i},'miles',this.value)" /></div>`:'';
     const minutesField=`<div style="flex:1;"><label style="font-size:10px;color:#94a3b8;display:block;margin-bottom:3px;">Minutes</label><input class="inp" type="number" value="${ex.minutes||''}" placeholder="0" style="font-size:13px;" onchange="updateExercise(${i},'minutes',this.value)" /></div>`;
     const calField=isWatch?`<div style="flex:1;"><label style="font-size:10px;color:#6ee7b7;display:block;margin-bottom:3px;">Calories (from watch)</label><input class="inp" type="number" value="${ex.manualCal||''}" placeholder="0" style="font-size:13px;border-color:#6ee7b7;" onchange="updateExercise(${i},'manualCal',this.value)" /></div>`:'';
@@ -2039,7 +2040,7 @@ function addCardio(){
   persist();renderAll();
 }
 function updateExercise(i,field,val){
-  const watchTypes=['walk','bike','weights','yard','carwash'];
+  const watchTypes=['walk','bike','mtb','weights','yard','carwash'];
   const cardioTypes=['jumping_jacks','high_knees','jump_rope','burpees','mountain_climbers','squat_reach','side_steps','bicycle_crunches','arm_circles','wall_pushups','pushups','plank','calf_raises','lateral_lunges','march'];
   S.exercises[i][field]=val;
   const ex=S.exercises[i];
