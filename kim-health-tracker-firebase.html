@@ -1461,8 +1461,8 @@ function renderProgress(){
 
   const dl=document.getElementById('daysLogged');
   if(!S.weekly.length){dl.innerHTML='<div style="color:#94a3b8;font-size:13px;text-align:center;padding:20px 0;">No days saved yet. Log food and tap Save Day.</div>';return;}
-  const exNames={walk:'Walk',bike:'Bike',weights:'Weights',yard:'Yard Work',carwash:'Car Wash',steps:'Steps'};
-  const exIcons={walk:'🐕',bike:'🚴',weights:'💪',yard:'🌿',carwash:'🚗',steps:'👟'};
+    const exNames={walk:'Walk',bike:'Bike',mtb:'Mtn Bike',weights:'Weights',yard:'Yard Work',carwash:'Car Wash',steps:'Steps'};
+  const exIcons={walk:'🐕',bike:'🚴',mtb:'🚵',weights:'💪',yard:'🌿',carwash:'🚗',steps:'👟'};
 
   // Build THIS WEEK activity summary (Mon-Sun)
   const now2=new Date();
@@ -2384,7 +2384,7 @@ function renderExSleep(){
   }
 
   // Exercise completion stats — count from saved week logs + today's current exercises
-  const exNames={walk:'Dog Walk',bike:'Bike Ride',weights:'Weight Training',yard:'Yard Work',carwash:'Car Wash',jumping_jacks:'Jumping Jacks',high_knees:'High Knees',jump_rope:'Jump Rope',burpees:'Burpees',mountain_climbers:'Mountain Climbers',squat_reach:'Squat Reach',side_steps:'Side Steps',bicycle_crunches:'Bicycle Crunches',arm_circles:'Arm Circles',wall_pushups:'Wall Push-Ups',pushups:'Push-Ups',plank:'Plank',calf_raises:'Calf Raises',lateral_lunges:'Lateral Lunges',march:'March in Place'};
+  const exNames={walk:'Dog Walk',bike:'Bike Ride',mtb:'Mountain Bike',weights:'Weight Training',yard:'Yard Work',carwash:'Car Wash',jumping_jacks:'Jumping Jacks',high_knees:'High Knees',jump_rope:'Jump Rope',burpees:'Burpees',mountain_climbers:'Mountain Climbers',squat_reach:'Squat Reach',side_steps:'Side Steps',bicycle_crunches:'Bicycle Crunches',arm_circles:'Arm Circles',wall_pushups:'Wall Push-Ups',pushups:'Push-Ups',plank:'Plank',calf_raises:'Calf Raises',lateral_lunges:'Lateral Lunges',march:'March in Place'};
   const counts={walk:0,bike:0,weights:0};
 
   // Count from saved weekly logs (exclude today — handle separately)
@@ -2427,7 +2427,7 @@ function renderExSleep(){
   // Week grid - today's exercises
   const exGrid=document.getElementById('exWeekGrid');
   if(exGrid && S.exercises.length>0){
-    const names={walk:'Walk',bike:'Bike',weights:'Weights',yard:'Yard Work',carwash:'Car Wash',steps:'Steps'};
+        const names={walk:'Walk',bike:'Bike',mtb:'Mtn Bike',weights:'Weights',yard:'Yard Work',carwash:'Car Wash',steps:'Steps'};
     exGrid.innerHTML='<div style="font-size:11px;color:#94a3b8;margin-bottom:8px;">Today\'s logged activity:</div>'+
       S.exercises.map(ex=>`<div style="background:#22263a;border-radius:8px;padding:8px 12px;margin-bottom:6px;display:flex;justify-content:space-between;"><span style="font-size:13px;color:#e2e8f0;">${names[ex.type]||ex.type}${ex.notes?' — '+ex.notes:''}</span><span style="font-size:12px;color:#6ee7b7;">${ex.minutes||0} min · ${ex.burned} kcal</span></div>`).join('');
   } else if(exGrid){
