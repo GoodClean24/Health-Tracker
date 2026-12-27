@@ -1797,9 +1797,9 @@ function addEntryFromMenuQty(sec, itemId, inputEl){
   if(!item) return;
   const qty=parseFloat((typeof inputEl==='string'?document.getElementById(inputEl):inputEl)?.value||1);
   item.useCount=(item.useCount||0)+1;
-  const base={calories:item.calories,protein:item.protein,sugar:item.sugar,carbs:item.carbs,fat:item.fat,satfat:item.satfat||0,fiber:item.fiber||0};
+  const base={calories:item.calories,protein:item.protein,sugar:item.sugar,carbs:item.carbs,fat:item.fat,satfat:item.satfat||0,fiber:item.fiber||0,sodium:item.sodium||0};
   const qLabel=qty!==1?(qty<1?(' ('+qty+' serving)'):(' x'+qty)):'';
-  addEntry({name:item.name+qLabel,calories:Math.round(base.calories*qty),protein:Math.round(base.protein*qty),sugar:Math.round(base.sugar*qty),carbs:Math.round(base.carbs*qty),fat:Math.round(base.fat*qty),satfat:Math.round(base.satfat*qty),fiber:Math.round(base.fiber*qty),id:'e_'+Date.now(),mealTag:sec,timestamp:Date.now(),_base:base,_baseName:item.name,_qty:qty});
+  addEntry({name:item.name+qLabel,calories:Math.round(base.calories*qty),protein:Math.round(base.protein*qty),sugar:Math.round(base.sugar*qty),carbs:Math.round(base.carbs*qty),fat:Math.round(base.fat*qty),satfat:Math.round(base.satfat*qty),fiber:Math.round(base.fiber*qty),sodium:Math.round((base.sodium||0)*qty),id:'e_'+Date.now(),mealTag:sec,timestamp:Date.now(),_base:base,_baseName:item.name,_qty:qty});
   persist(); renderAll(); showToast('Logged!');
 }
 
@@ -2272,7 +2272,7 @@ function applyLogQty(i){
   entry.protein=Math.round(base.protein*qty);
   entry.sugar=Math.round(base.sugar*qty);
   entry.carbs=Math.round(base.carbs*qty);
-  entry.fat=Math.round(base.fat*qty);
+  entry.fat=Math.round(base.fat*qty);entry.sodium=Math.round((base.sodium||0)*qty);
   entry._qty=qty;
   const qLabel=qty!==1?(qty<1?(" ("+qty+" serving)"):(" x"+qty)):"";
   entry.name=(entry._baseName||entry.name.replace(/ x[\d.]+| \([\d.]+ serving\)/,""))+qLabel;
@@ -2306,7 +2306,7 @@ function applyLogQty(i){
   entry.carbs=Math.round(entry._base.carbs*qty);
   entry.fat=Math.round(entry._base.fat*qty);
   entry.satfat=Math.round((entry._base.satfat||0)*qty);
-  entry.fiber=Math.round((entry._base.fiber||0)*qty);
+  entry.fiber=Math.round((entry._base.fiber||0)*qty);entry.sodium=Math.round((entry._base.sodium||0)*qty);
   entry._qty=qty;
   const qLabel=qty!==1?(qty<1?(' ('+qty+' serving)'):(' x'+qty)):'';
   entry.name=entry._baseName+qLabel;
@@ -2731,7 +2731,7 @@ function addManualEntry(){
   addEntry(entry);
   const saveChecked=document.getElementById('saveToMenuCheck').checked;
   if(saveChecked&&_pickerSection){
-    const menuItem={id:'m_'+Date.now(),name,items:name,calories:cal,protein:pro,sugar:sug,carbs:carb,fat,useCount:0};
+    const menuItem={id:'m_'+Date.now(),name,items:name,calories:cal,protein:pro,sugar:sug,carbs:carb,fat,satfat:parseFloat(document.getElementById('manualSatFat')?.value)||0,fiber:fiber,sodium:sodium,useCount:1};
     if(!S.menu[_pickerSection]) S.menu[_pickerSection]=[];
     S.menu[_pickerSection].push(menuItem);
     persist();
