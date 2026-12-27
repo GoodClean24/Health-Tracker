@@ -108,6 +108,7 @@ input, textarea { font-family: inherit; }
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
       <div><label style="font-size:10px;color:#94a3b8;display:block;margin-bottom:3px;">Sat Fat</label><input class="inp" type="number" id="editItemSatFat" /></div>
       <div><label style="font-size:10px;color:#94a3b8;display:block;margin-bottom:3px;">Fiber</label><input class="inp" type="number" id="editItemFiber" /></div>
+      <div><label style="font-size:10px;color:#94a3b8;display:block;margin-bottom:3px;">Sodium (mg)</label><input class="inp" type="number" id="editItemSodium" /></div>
     </div>
     <button class="btn-green" onclick="saveEditItem()" style="width:100%;">Save Changes</button>
   </div>
@@ -1101,7 +1102,7 @@ function macroBar(cid,label,value,goal,unit,inv){
 }
 
 function macroChips(item){
-  const sfColor=(item.satfat||0)>6?'#f87171':'#94a3b8';const fibColor=(item.fiber||0)>=4?'#6ee7b7':'#94a3b8';  return`<div style="display:flex;gap:10px;flex-wrap:wrap;">${[['Cal',fmt(item.calories),'#fbbf24'],['Protein',fmt(item.protein)+'g','#6ee7b7'],['Carbs',fmt(item.carbs)+'g','#94a3b8'],['Fat',fmt(item.fat)+'g','#94a3b8'],['Sat Fat',fmt(item.satfat||0)+'g',sfColor],['Fiber',fmt(item.fiber||0)+'g',fibColor]].map(([l,v,c])=>`<div style="text-align:center;min-width:40px;"><div style="font-size:13px;font-weight:700;color:${c};">${v}</div><div style="font-size:9px;color:#94a3b8;text-transform:uppercase;">${l}</div></div>`).join('')}</div>`;
+  const sfColor=(item.satfat||0)>6?'#f87171':'#94a3b8';const fibColor=(item.fiber||0)>=4?'#6ee7b7':'#94a3b8';  return`<div style="display:flex;gap:10px;flex-wrap:wrap;">${[['Cal',fmt(item.calories),'#fbbf24'],['Protein',fmt(item.protein)+'g','#6ee7b7'],['Carbs',fmt(item.carbs)+'g','#94a3b8'],['Fat',fmt(item.fat)+'g','#94a3b8'],['Sugar',fmt(item.sugar||0)+'g','#94a3b8'],['Sodium',fmt(item.sodium||0)+'mg',(item.sodium||0)>600?'#f87171':'#94a3b8']].map(([l,v,c])=>`<div style="text-align:center;min-width:40px;"><div style="font-size:13px;font-weight:700;color:${c};">${v}</div><div style="font-size:9px;color:#94a3b8;text-transform:uppercase;">${l}</div></div>`).join('')}</div>`;
 }
 
 function renderAll(){
@@ -1715,6 +1716,7 @@ function renderMenuGuide(){
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
       <div><label style="font-size:10px;color:#94a3b8;display:block;margin-bottom:3px;">Sat Fat</label><input class="inp" type="number" id="newMenuSatFat" placeholder="0" /></div>
       <div><label style="font-size:10px;color:#94a3b8;display:block;margin-bottom:3px;">Fiber</label><input class="inp" type="number" id="newMenuFiber" placeholder="0" /></div>
+      <div><label style="font-size:10px;color:#94a3b8;display:block;margin-bottom:3px;">Sodium (mg)</label><input class="inp" type="number" id="newMenuSodium" placeholder="0" /></div>
     </div>
     <button class="inp btn-green" onclick="addMenuItem()" style="width:100%;background:#6ee7b7;color:#0f1117;font-weight:700;border:none;cursor:pointer;padding:11px;">Add to ${SECTION_LABELS[S.menuSection]}</button>
   </div>`;
@@ -1809,7 +1811,7 @@ function deleteMenuItem(sec, itemId){
 function addMenuItem(){
   const name=document.getElementById('newMenuName').value.trim();
   if(!name){ showToast('Add a name',true); return; }
-  const item={id:'m_'+Date.now(), name, items:document.getElementById('newMenuIngredients').value.trim(), calories:parseFloat(document.getElementById('newMenuCal').value)||0, protein:parseFloat(document.getElementById('newMenuPro').value)||0, sugar:parseFloat(document.getElementById('newMenuSug').value)||0, carbs:parseFloat(document.getElementById('newMenuCarb').value)||0, fat:parseFloat(document.getElementById('newMenuFat').value)||0, satfat:parseFloat(document.getElementById('newMenuSatFat').value)||0, fiber:parseFloat(document.getElementById('newMenuFiber').value)||0, useCount:0};
+  const item={id:'m_'+Date.now(), name, items:document.getElementById('newMenuIngredients').value.trim(), calories:parseFloat(document.getElementById('newMenuCal').value)||0, protein:parseFloat(document.getElementById('newMenuPro').value)||0, sugar:parseFloat(document.getElementById('newMenuSug').value)||0, carbs:parseFloat(document.getElementById('newMenuCarb').value)||0, fat:parseFloat(document.getElementById('newMenuFat').value)||0, satfat:parseFloat(document.getElementById('newMenuSatFat').value)||0, fiber:parseFloat(document.getElementById('newMenuFiber').value)||0, sodium:parseFloat(document.getElementById('newMenuSodium').value)||0, useCount:0};
   if(!S.menu[S.menuSection]) S.menu[S.menuSection]=[];
   S.menu[S.menuSection].push(item);
   persist(); renderMenuGuide(); showToast('Added to menu!');
