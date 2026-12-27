@@ -1829,7 +1829,7 @@ function editMenuItem(sec, itemId){
   document.getElementById('editItemCarb').value=item.carbs||0;
   document.getElementById('editItemFat').value=item.fat||0;
   document.getElementById('editItemSatFat').value=item.satfat||0;
-  document.getElementById('editItemFiber').value=item.fiber||0;
+  document.getElementById('editItemFiber').value=item.fiber||0;(document.getElementById('editItemSodium')||{}).value=item.sodium||0;
   document.getElementById('editItemModal').style.display='flex';
 }
 
@@ -1845,7 +1845,7 @@ function editSavedMeal(i){
   document.getElementById('editItemCarb').value=meal.carbs||0;
   document.getElementById('editItemFat').value=meal.fat||0;
   document.getElementById('editItemSatFat').value=meal.satfat||0;
-  document.getElementById('editItemFiber').value=meal.fiber||0;
+  document.getElementById('editItemFiber').value=meal.fiber||0;(document.getElementById('editItemSodium')||{}).value=meal.sodium||0;
   document.getElementById('editItemModal').style.display='flex';
 }
 
@@ -1907,7 +1907,7 @@ function saveEditItem(){
   if(!e) return;
   const name=document.getElementById('editItemName').value.trim();
   if(!name){ showToast('Add a name',true); return; }
-  const updates={name, items:document.getElementById('editItemIngredients').value.trim(), ingredients:document.getElementById('editItemIngredients').value.trim(), calories:parseFloat(document.getElementById('editItemCal').value)||0, protein:parseFloat(document.getElementById('editItemPro').value)||0, sugar:parseFloat(document.getElementById('editItemSug').value)||0, carbs:parseFloat(document.getElementById('editItemCarb').value)||0, fat:parseFloat(document.getElementById('editItemFat').value)||0, satfat:parseFloat(document.getElementById('editItemSatFat')?.value)||0, fiber:parseFloat(document.getElementById('editItemFiber')?.value)||0};
+  const updates={name, items:document.getElementById('editItemIngredients').value.trim(), ingredients:document.getElementById('editItemIngredients').value.trim(), calories:parseFloat(document.getElementById('editItemCal').value)||0, protein:parseFloat(document.getElementById('editItemPro').value)||0, sugar:parseFloat(document.getElementById('editItemSug').value)||0, carbs:parseFloat(document.getElementById('editItemCarb').value)||0, fat:parseFloat(document.getElementById('editItemFat').value)||0, satfat:parseFloat(document.getElementById('editItemSatFat')?.value)||0, fiber:parseFloat(document.getElementById('editItemFiber')?.value)||0, sodium:parseFloat(document.getElementById('editItemSodium')?.value)||0};
   if(e.type==='menu'){
     const itemToEdit=S.menu[e.sec].find(x=>x.id===e.itemId);
     if(itemToEdit) Object.assign(itemToEdit,updates);
