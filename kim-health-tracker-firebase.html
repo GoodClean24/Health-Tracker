@@ -280,13 +280,13 @@ input, textarea { font-family: inherit; }
     <div id="macroBarProtein"></div>
     <div id="macroBarCalories"></div>
     <div id="macroBarCarbs"></div>
-    <div id="macroBarSatFat"></div>
-    <div id="macroBarFiber"></div>
-    <div id="extraMacroPanel" style="display:none;">
+    <div id="macroBarSatFat" style="display:none;"></div>
+    <div id="macroBarFiber" style="display:none;"></div>
+    <div id="extraMacroPanel" style="display:block;">
       <div id="macroBarSugar"></div>
       <div id="macroBarSodium"></div>
     </div>
-    <button id="extraMacroToggle" onclick="toggleExtraMacros()" style="margin-top:8px;width:100%;background:none;border:1px solid #2d3748;border-radius:8px;padding:6px;font-size:11px;color:#94a3b8;cursor:pointer;font-family:inherit;">Show Sugar & Sodium</button>
+    <button id="extraMacroToggle" onclick="toggleExtraMacros()" style="display:none;margin-top:8px;width:100%;background:none;border:1px solid #2d3748;border-radius:8px;padding:6px;font-size:11px;color:#94a3b8;cursor:pointer;font-family:inherit;">Show Sugar & Sodium</button>
   </div>
 
   <div class="card" id="deficitCard">
@@ -1161,11 +1161,8 @@ function renderAll(){
   macroBar('macroBarCarbs','Carbs',t.carbs,GOALS.carbs,'g',false);
   macroBar('macroBarSatFat','Sat Fat',t.satfat,GOALS.satfat,'g',true);
   macroBar('macroBarFiber','Fiber',t.fiber,GOALS.fiber,'g',false);
-  const extraPanel=document.getElementById('extraMacroPanel');
-  if(extraPanel&&extraPanel.style.display!=='none'){
-    macroBar('macroBarSugar','Sugar',t.sugar,GOALS.sugar,'g',true);
-    if(document.getElementById('macroBarSodium')) macroBar('macroBarSodium','Sodium',t.sodium||0,2300,' mg',true);
-  }
+  macroBar('macroBarSugar','Sugar',t.sugar,GOALS.sugar,'g',true);
+  macroBar('macroBarSodium','Sodium',t.sodium||0,2000,' mg',true);
 
   const cu=caloriesUnderGoal(), td=totalDeficit();
   const leftToEat=dynamicCalTarget()-t.calories+burned-700;
