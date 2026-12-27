@@ -1861,7 +1861,7 @@ function parseMenuPaste(){
   const carb=get([/(\d+\.?\d*)\s*g?\s*carbs?/i]);
   const fat=get([/(\d+\.?\d*)\s*g?\s*fat/i]);
   if(!cal&&!pro){showToast('Could not read. Try: Name: 35 cal, 3g protein...',true);return;}
-  const colonIdx=txt.search(/:\s*\d/);
+  const colonIdx=txt.search(/:\s*[~≈]?\s*\d/);
   const name=colonIdx>0?txt.substring(0,colonIdx).replace(/\*+/g,'').trim():'';
   if(name) document.getElementById('newMenuName').value=name;
   const satfat=get([/(\d+\.?\d*)\s*g?\s*sat\s*fat/i,/saturated\s*fat[:\s]+(\d+\.?\d*)/i]);
